@@ -395,16 +395,15 @@ body.hilfe-an #hilfe-btn:hover,body.hilfe-an #hilfe-btn:focus-visible{background
 .hilfe-hinweis p{margin:0 0 4px}
 
 /* ---------- Minispiele: Pause und Aufgeben ---------- */
-.mg-rahmen{margin:8px 0}
-.mg-leiste{position:sticky;top:0;z-index:6;display:flex;gap:8px;flex-wrap:wrap;padding:8px 0;background:linear-gradient(#1c120e 75%,rgba(28,18,14,0))}
+.mg-leiste{flex:none;display:flex;gap:8px;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 8px) max(10px,env(safe-area-inset-right,0px)) 8px max(10px,env(safe-area-inset-left,0px));background:#1c120e;border-bottom:1px solid #4a3024}
 .mg-leiste button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #7a5440;background:#2c1b15;color:#f3e6d6;font:600 15px/1 "Source Sans 3",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
 .mg-leiste button svg{width:16px;height:16px;flex:none}
 .mg-leiste button:hover,.mg-leiste button:focus-visible{border-color:#e8b04f;color:#e8b04f;outline:none}
 .mg-rahmen.pausiert .mg-pause{background:#e8b04f;border-color:#e8b04f;color:#2a1a10}
-.mg-buehne{position:relative}
-.mg-buehne iframe.mg{margin-top:0}
-.mg-over{position:absolute;inset:0;z-index:5;background:rgba(18,11,8,.84);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border-radius:12px}
-.mg-over-karte{position:sticky;top:72px;margin:36px auto 0;width:min(340px,calc(100% - 32px));box-sizing:border-box;background:#2c1b15;border:1px solid #e8b04f;border-radius:12px;padding:18px;text-align:center;color:#f3e6d6;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+.mg-buehne{position:relative;flex:1 1 auto;min-height:0}
+.mg-buehne iframe.mg{position:absolute;inset:0;width:100%;height:100%;margin:0;border-radius:0}
+.mg-over{position:absolute;inset:0;z-index:5;background:rgba(18,11,8,.84);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;overflow:auto}
+.mg-over-karte{margin:48px auto 0;width:min(340px,calc(100% - 32px));box-sizing:border-box;background:#2c1b15;border:1px solid #e8b04f;border-radius:12px;padding:18px;text-align:center;color:#f3e6d6;box-shadow:0 12px 30px rgba(0,0,0,.6)}
 .mg-over-karte b{display:block;font:800 22px/1.2 Fraunces,Georgia,serif;color:#e8b04f;margin-bottom:6px}
 .mg-over-karte p{margin:0 0 14px;font-size:16px;line-height:1.45}
 .mg-knoepfe{display:flex;flex-direction:column;gap:8px}
@@ -445,12 +444,39 @@ body.hilfe-an #hilfe-btn:hover,body.hilfe-an #hilfe-btn:focus-visible{background
   .tl-dialog{padding-top:60px}
   .tl-dialog .box{max-height:calc(100vh - 76px)}
   #dev-over{padding-top:60px}
-  .mg-leiste{padding-left:48px}
 }
 .bug .schalter{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font-weight:600}
 .bug .schalter input{width:22px;height:22px;accent-color:#e8b04f;flex:none}
 .bug .bug-feld{min-width:0}
-.bug .bug-feld input,.bug .bug-feld textarea{max-width:100%;min-width:0}</style>
+.bug .bug-feld input,.bug .bug-feld textarea{max-width:100%;min-width:0}
+
+/* Minispiel: Startknopf auf der Seite, Spiel im ganzen Fenster */
+.mg-start{margin:14px 0}
+.mg-start.fertig{display:none}
+.mg-start-btn{display:flex;align-items:center;gap:14px;width:100%;min-height:84px;padding:12px 16px 12px 12px;box-sizing:border-box;border-radius:14px;border:1px solid #8a6040;background:linear-gradient(135deg,#3a2419,#24160f);color:#f3e6d6;text-align:left;cursor:pointer;touch-action:manipulation;box-shadow:0 6px 18px rgba(0,0,0,.35);font:inherit}
+.mg-start-btn:hover,.mg-start-btn:focus-visible{border-color:#e8b04f;outline:none}
+.mg-start-btn:focus-visible{box-shadow:0 0 0 3px rgba(232,176,79,.55)}
+.mg-ikon{flex:none;width:60px;height:60px;border-radius:50%;background:#1c120e;border:1px solid #e8b04f;color:#e8b04f;display:flex;align-items:center;justify-content:center}
+.mg-ikon svg{width:38px;height:38px}
+.mg-start-text{flex:1 1 auto;display:flex;flex-direction:column;gap:2px;min-width:0}
+.mg-start-text b{font:800 20px/1.15 Fraunces,Georgia,serif;color:#e8b04f}
+.mg-start-text span{font-size:15px;line-height:1.3;color:#e2d2bd}
+.mg-pfeil{flex:none;width:24px;height:24px;color:#e8b04f}
+#mg-voll{position:fixed;inset:0;z-index:240;display:flex;flex-direction:column;background:#1c120e;opacity:0;transform:translateY(12px);transition:opacity .25s,transform .25s}
+#mg-voll.da{opacity:1;transform:none}
+#mg-voll.fertig .mg-leiste button{visibility:hidden}
+.mg-leiste .mg-bug{margin-left:auto;width:44px;padding:0;justify-content:center;border-color:#9a4a32;color:#f0a184}
+.mg-leiste button{min-height:44px}
+body.mg-offen{overflow:hidden}
+body.mg-offen #top-tools,body.mg-offen #uhr-btn,body.mg-offen #notiz-btn,body.mg-offen #zurueck-btn,body.mg-offen #disk-btn{visibility:hidden}
+.mg-ergebnis{background:#1f3a24;border:1px solid #4fb36a;border-radius:12px;padding:12px 14px;margin:12px 0}
+.mg-ergebnis b{display:block;font:800 20px/1.2 Fraunces,Georgia,serif;color:#e8b04f;margin-bottom:4px}
+.mg-ergebnis p{margin:0}
+#bug-btn,#dev-btn{display:none!important}
+@media (prefers-reduced-motion: reduce){#mg-voll{transition:none;transform:none}}
+#e-bugs{position:relative}
+#e-bugs .e-zahl:empty{display:none}
+#e-bugs .e-zahl{position:absolute;top:-9px;right:-7px;min-width:24px;height:24px;box-sizing:border-box;border-radius:12px;background:#d9553a;color:#fff;font:700 13px/24px "Source Sans 3",sans-serif;padding:0 6px;text-align:center}</style>
 <script role="script" id="twine-user-script" type="text/twine-javascript">/* Grundeinstellungen */
 Config.history.maxStates = 1000;
 Config.history.controls = false;
@@ -465,7 +491,7 @@ setup.IMG = {"Titel": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA
 setup.CLUES = {
   H1: ["Hinweis", "Ein einziger Stich"],
   H2: ["Hinweis", "Die Sicherung wurde von Hand umgelegt"],
-  H3: ["Hinweis", "Gummisohlen: Jemand lief im Dunkeln schnell Richtung Küche"],
+  H3: ["Hinweis", "Sabines Büchlein: 21:47 quietschende Gummisohlen, schnell, Richtung Küche"],
   H4: ["Hinweis", "Eine Schürze im Gang"],
   H5: ["Hinweis", "Mara stand an Ottilias Weihnachtsmarktstand"],
   H6: ["Hinweis", "OP 3: Ottilia war die Patientin, Mara die OP-Schwester"],
@@ -477,7 +503,13 @@ setup.CLUES = {
   B4: ["Beweis", "Das Kassenbuch vom Stand"],
   R1: ["Hinweis", "Eduardos nasser Mantel"],
   R2: ["Hinweis", "Sabine stand nach dem Stromausfall bei der Durchreiche"],
-  R3: ["Hinweis", "Gefälschte Weinflaschen von Vitus im Keller, dazu sein Feuerzeug"]
+  R3: ["Hinweis", "Gefälschte Weinflaschen von Vitus im Keller, dazu sein Feuerzeug"],
+  H9: ["Hinweis", "Im Gang: eine nasse Gummisohle, Safran-Reis und eine umgekippte Kerze"],
+  H10: ["Hinweis", "Romeo im Halbschlaf: Quietschende Sohlen liefen zum Tisch und wieder zurück zur Küche"],
+  H11: ["Hinweis", "Gino: Die Taschenlampe fehlte, im Gang rempelte ihn jemand mit quietschenden Schuhen an"],
+  H12: ["Hinweis", "Mara nennt einen heruntergefallenen Löffel „nicht mehr steril“"],
+  H13: ["Hinweis", "Luzi kennt Maras Handgriffe aus dem Operationssaal"],
+  R4: ["Hinweis", "Eduardo telefonierte draussen mit dem Notar: Ottilia wollte ihr Testament ändern"]
 };
 
 setup.LOG = {
@@ -539,8 +571,8 @@ setup.MGDONE = {
   code: ["H7", "[[Zurück zur Handtasche|Die Handtasche]]"],
   sicherung: ["B3", "[[Zurück in den Gang|Der Gang zur Küche]]"],
   wein: ["R3", "<<zurueck>>"],
-  lampe: ["H3", "[[Zurück in den Gang|Der Gang zur Küche]]"],
-  simon: ["H3", "[[Zurück zur Bande|Die Bande berät sich]]"],
+  lampe: ["H9", "[[Zurück in den Gang|Der Gang zur Küche]]"],
+  simon: ["H10", "[[Zurück zur Bande|Die Bande berät sich]]"],
   pendel: ["H6", "[[Zurück zur Bande|Die Bande berät sich]]"],
   spind: ["B4", "<<zurueck>>"],
   zeit: ["H8", ""]
@@ -550,6 +582,7 @@ setup.spurenGesamt = () => Object.keys(setup.CLUES).filter(k => k !== "H8").leng
 setup.spurenGefunden = () => State.variables.funde.filter(k => k !== "H8").length;
 setup.istBande = w => setup.BANDE.some(n => n.toLowerCase() === w);
 setup.zaehl = () => State.variables.funde.length;
+setup.hat = (...ids) => ids.some(id => State.variables.funde.includes(id));
 setup.beweise = () => State.variables.funde.filter(f => f[0] === "B").length;
 
 /* Namen tolerant erkennen */
@@ -601,24 +634,71 @@ Macro.add("endinfo", {
   }
 });
 
-/* Minispiele als eingebettete Seiten, mit Pause und Aufgeben */
+/* Minispiele: auf der Seite nur ein Knopf, das Spiel selbst laeuft im ganzen Fenster */
 setup.mgSchluessel = name => String(name || "").replace(/^MG /, "").toLowerCase();
+(function () {
+  const L = (d, extra) => `<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  setup.MGINFO = {
+    puzzle: ["Der zerrissene Brief", L('<path d="M10 12h18l-3 8 4 8-4 8 4 8-3 8 2 2H10z"/><path d="M36 10h18v44H37l3-8-4-8 4-8-4-8 3-8z"/><path d="M15 22h7M15 30h6M15 38h8M41 20h8M42 28h7M41 36h8"/>')],
+    code: ["Das schwarze Buch", L('<path d="M14 8h30a4 4 0 0 1 4 4v40a4 4 0 0 1-4 4H14z"/><path d="M21 8v48"/><rect x="28" y="30" width="14" height="12" rx="2"/><path d="M31 30v-4a4 4 0 0 1 8 0v4"/><circle cx="35" cy="36" r="1.4" fill="currentColor"/>')],
+    sicherung: ["Der Sicherungskasten", L('<rect x="12" y="8" width="40" height="48" rx="4"/><path d="M36 15 25 33h9l-4 16 12-20h-9l5-14z"/>')],
+    lampe: ["Mit der Taschenlampe in den Gang", L('<path d="M6 27h24v10H6z"/><path d="M30 23l10-5v28l-10-5z"/><path d="M45 22l13-7M46 32h14M45 42l13 7"/>')],
+    scopa: ["Scopa gegen Gino", L('<rect x="8" y="14" width="26" height="40" rx="4" transform="rotate(-12 21 34)"/><rect x="26" y="8" width="28" height="44" rx="4"/><circle cx="40" cy="30" r="8"/><circle cx="40" cy="30" r="3"/>')],
+    wein: ["Der Weinkeller", L('<path d="M28 6h8v12c0 4 7 6 7 13v25a2 2 0 0 1-2 2H23a2 2 0 0 1-2-2V31c0-7 7-9 7-13z"/><rect x="24" y="34" width="16" height="12" rx="1"/>')],
+    sabine: ["Sabine überzeugen", L('<path d="M12 10h28v44H12z"/><path d="M18 20h16M18 28h16M18 36h10"/><path d="M44 46 54 16l4 2-10 30-5 4z"/>')],
+    spind: ["Maras Spind", L('<rect x="16" y="6" width="32" height="52" rx="3"/><path d="M22 13h20M22 18h20M22 23h20"/><circle cx="38" cy="39" r="6"/><path d="M38 33v3"/>')],
+    pendel: ["Das goldene Pendel", L('<circle cx="32" cy="8" r="2.5"/><path d="M32 10 23 42"/><circle cx="22" cy="48" r="7"/><path d="M10 50a26 26 0 0 0 44 0" stroke-dasharray="3 5"/>')],
+    simon: ["Romeos Halbschlaf", L('<path d="M30 14a18 18 0 1 0 20 25 14 14 0 1 1-20-25z"/><path d="M42 8h9l-9 9h9M50 22h6l-6 6h6"/>')],
+    zeit: ["Wer war wo?", L('<circle cx="24" cy="36" r="16"/><circle cx="42" cy="26" r="15"/><path d="M42 18v8l6 4"/>')]
+  };
+})();
+setup.mgPfeil = '<svg class="mg-pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 Macro.add("minispiel", {
   handler() {
-    const p = Story.get(this.args[0]);
-    let src = p.text.replace("__GLASSES__", String(State.variables.glasses || 0)).replace(/__FIGUR__/g, String(State.variables.figur || ""));
-    const rahmen = document.createElement("div");
-    rahmen.className = "mg-rahmen";
-    rahmen.innerHTML = `<div class="mg-leiste"><button type="button" class="mg-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg><span>Pause</span></button><button type="button" class="mg-aufgeben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h11l-2 4 2 4H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Aufgeben</span></button></div><div class="mg-buehne"></div>`;
-    const fr = document.createElement("iframe");
-    fr.className = "mg"; fr.style.height = (this.args[1] || 640) + "px";
-    fr.setAttribute("title", this.args[0]);
-    fr.srcdoc = src;
-    rahmen.querySelector(".mg-buehne").appendChild(fr);
-    this.output.appendChild(rahmen);
-    setup.mgSteuerung(rahmen, fr, setup.mgSchluessel(this.args[0]));
+    const name = this.args[0], key = setup.mgSchluessel(name);
+    const info = setup.MGINFO[key] || [name.replace(/^MG /, ""), ""];
+    const start = document.createElement("div");
+    start.className = "mg-start";
+    start.dataset.mg = key;
+    start.innerHTML = `<button type="button" class="mg-start-btn"><span class="mg-ikon">${info[1]}</span><span class="mg-start-text"><b>Spiel spielen</b><span></span></span>${setup.mgPfeil}</button>`;
+    start.querySelector(".mg-start-text span").textContent = info[0];
+    start.querySelector("button").addEventListener("click", () => setup.mgOeffnen(name, key, start));
+    this.output.appendChild(start);
   }
 });
+setup.mgOeffnen = function (name, key, start) {
+  if (document.getElementById("mg-voll")) return;
+  const p = Story.get(name);
+  const src = p.text.replace("__GLASSES__", String(State.variables.glasses || 0)).replace(/__FIGUR__/g, String(State.variables.figur || ""));
+  const info = setup.MGINFO[key] || [name, ""];
+  const v = document.createElement("div");
+  v.id = "mg-voll"; v.className = "mg-rahmen";
+  v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", "Minispiel: " + info[0]);
+  v.innerHTML = `<div class="mg-leiste"><button type="button" class="mg-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg><span>Pause</span></button><button type="button" class="mg-aufgeben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h11l-2 4 2 4H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Aufgeben</span></button><button type="button" class="mg-bug" aria-label="Fehler notieren" title="Fehler notieren"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14.2" rx="5" ry="6.3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="6" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.2v12.2M7 11.2H3.8M7 14.8H3.4M17 11.2h3.2M17 14.8h3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div><div class="mg-buehne"></div>`;
+  const fr = document.createElement("iframe");
+  fr.className = "mg"; fr.setAttribute("title", name); fr.srcdoc = src;
+  v.querySelector(".mg-buehne").appendChild(fr);
+  v.__start = start;
+  document.body.appendChild(v);
+  document.body.classList.add("mg-offen");
+  setup.mgSteuerung(v, fr, key);
+  if (setup.hilfe) setup.hilfe.iframe(fr);
+  requestAnimationFrame(() => v.classList.add("da"));
+  setTimeout(() => { try { fr.focus(); } catch (e) {} }, 300);
+};
+setup.mgSchliessen = function (warte) {
+  const v = document.getElementById("mg-voll");
+  if (!v || v.__zu) return;
+  v.__zu = true;
+  setTimeout(() => {
+    v.classList.remove("da");
+    setTimeout(() => {
+      v.remove(); document.body.classList.remove("mg-offen");
+      const z = document.getElementById("mg-weiter") || (v.__start && v.__start.isConnected ? v.__start : null);
+      if (z) z.scrollIntoView({ block: "center", behavior: "smooth" });
+    }, 280);
+  }, warte || 0);
+};
 setup.mgSteuerung = function (rahmen, fr, key) {
   const sende = p => { try { fr.contentWindow.postMessage({ tlPause: p }, "*"); } catch (e) {} };
   const knopf = rahmen.querySelector(".mg-pause span"), symbol = rahmen.querySelector(".mg-pause svg");
@@ -628,8 +708,6 @@ setup.mgSteuerung = function (rahmen, fr, key) {
     if (!o) { o = document.createElement("div"); o.className = "mg-over"; rahmen.querySelector(".mg-buehne").appendChild(o); }
     o.innerHTML = `<div class="mg-over-karte" role="dialog" aria-modal="true">${html}</div>`;
     rahmen.classList.add("pausiert"); knopf.textContent = "Weiter"; symbol.innerHTML = PLAY_SVG; sende(true);
-    const k = o.querySelector(".mg-over-karte").getBoundingClientRect();
-    if (k.top < 0 || k.bottom > innerHeight - 96) rahmen.scrollIntoView({ block: "start", behavior: "smooth" });
     return o;
   };
   const weiter = () => { const o = rahmen.querySelector(".mg-over"); if (o) o.remove(); rahmen.classList.remove("pausiert"); knopf.textContent = "Pause"; symbol.innerHTML = PAUSE_SVG; sende(false); };
@@ -650,19 +728,41 @@ setup.mgSteuerung = function (rahmen, fr, key) {
     o.querySelector(".mg-auf2").addEventListener("click", fragen);
   });
   rahmen.querySelector(".mg-aufgeben").addEventListener("click", fragen);
+  const bug = rahmen.querySelector(".mg-bug");
+  if (bug) bug.addEventListener("click", () => {
+    const warSchon = rahmen.classList.contains("pausiert");
+    sende(true);
+    setup.bugNachher = () => { if (!warSchon && !rahmen.classList.contains("pausiert")) sende(false); };
+    setup.openBug();
+  });
 };
 setup.mgAufgeben = function (key, rahmen) {
-  if (key === "sabine" || key === "scopa") rahmen.remove();
-  else { const p = document.createElement("p"); p.className = "mg-aufgegeben"; p.textContent = "Du hast aufgegeben."; rahmen.replaceWith(p); }
+  const start = rahmen.__start;
+  if (start && start.isConnected) {
+    if (key === "sabine" || key === "scopa") start.remove();
+    else { const p = document.createElement("p"); p.className = "mg-aufgegeben"; p.textContent = "Du hast aufgegeben."; start.replaceWith(p); }
+  }
   setup.mgErgebnis({ mg: key, ok: false, res: "lose", aufgegeben: true });
 };
-window.addEventListener("message", e => { const d = e.data || {}; if (d.mg) setup.mgErgebnis(d); });
+$(document).on(":passagestart", () => { const v = document.getElementById("mg-voll"); if (v) { v.remove(); document.body.classList.remove("mg-offen"); } });
+window.addEventListener("message", e => {
+  const d = e.data || {};
+  if (!d.mg) return;
+  const fr = document.querySelector("#mg-voll iframe.mg");
+  if (e.source !== window && (!fr || e.source !== fr.contentWindow)) return;
+  setup.mgErgebnis(d);
+});
 setup.mgErgebnis = function (d) {
   const V = State.variables, out = $("#mg-weiter");
-  if (!d.mg || !out.length) return;
-  /* Spiel ist zu Ende: Pause und Aufgeben verschwinden */
-  document.querySelectorAll("#passages .mg-rahmen").forEach(r => { r.classList.add("fertig"); const o = r.querySelector(".mg-over"); if (o) o.remove(); r.classList.remove("pausiert"); });
+  if (!d.mg) return;
+  if (!out.length) { setup.mgSchliessen(0); return; }
+  /* Spiel ist zu Ende: zurueck auf die Seite, das Ergebnis steht dort */
+  const v = document.getElementById("mg-voll");
+  if (v) { v.classList.add("fertig"); const o = v.querySelector(".mg-over"); if (o) o.remove(); v.classList.remove("pausiert"); if (v.__start && v.__start.isConnected) v.__start.classList.add("fertig"); }
+  else document.querySelectorAll("#passages .mg-start").forEach(x => x.classList.add("fertig"));
+  setup.mgSchliessen(d.ok && d.titel ? 1400 : d.aufgegeben ? 0 : 700);
   out.empty();
+  if (d.ok && d.titel) { const b = $('<div class="mg-ergebnis"><b></b><p></p></div>'); b.find("b").html(String(d.titel)); b.find("p").html(String(d.text || "")); out.append(b); }
   if (d.ok) { if (!V.mgDone || typeof V.mgDone !== "object") V.mgDone = {}; V.mgDone[d.mg] = true; }
   if (d.mg === "puzzle" && d.ok) out.wiki('<<fund "B1">>[[Das schwarze Notizbuch darunter ansehen|Das schwarze Buch]]');
   const G = setup.MGDONE[d.mg];
@@ -1160,8 +1260,8 @@ setup.DEV_MG = [
   ["Das schwarze Buch", "Das schwarze Buch", V => { V.funde = V.funde.filter(x => x !== "H7"); }],
   ["Der Sicherungskasten", "Der Sicherungskasten", V => { V.funde = V.funde.filter(x => x !== "B3"); }],
   ["Der Weinkeller", "Der Weinkeller", V => { V.funde = V.funde.filter(x => x !== "R3"); }],
-  ["Die Taschenlampe", "Taschenlampe", V => { V.funde = V.funde.filter(x => x !== "H3"); if (V.mgDone) delete V.mgDone.lampe; }],
-  ["Romeos Halbschlaf", "Romeo schläft ein", V => { V.funde = V.funde.filter(x => x !== "H3"); if (V.mgDone) delete V.mgDone.simon; }],
+  ["Die Taschenlampe", "Taschenlampe", V => { V.funde = V.funde.filter(x => x !== "H9"); if (V.mgDone) delete V.mgDone.lampe; }],
+  ["Romeos Halbschlaf", "Romeo schläft ein", V => { V.funde = V.funde.filter(x => x !== "H10"); if (V.mgDone) delete V.mgDone.simon; }],
   ["Crevettas Pendel", "Crevettas Pendel", V => { V.funde = V.funde.filter(x => x !== "H6"); }],
   ["Maras Spind", "Maras Spind", V => { V.funde = V.funde.filter(x => x !== "B4"); if (!V.funde.includes("H7")) V.funde.push("H7"); }],
   ["Wer war wo?", "Die 90 Sekunden", V => { V.funde = V.funde.filter(x => x !== "H8"); }]
@@ -1197,34 +1297,29 @@ setup.NOTIZEN = {
   "Ein einziger Stich": "Um 21:46 ging das Licht aus. Neunzig Sekunden später war Ottilia tot: ein einziger Stich, kein Kampf.",
   "Ferraro nimmt dich ins Gebet": "Ferraro hat Ottilias Agenda gefunden. Darin stehen Namen, Daten und auch dein Motiv.",
   "Eduardo, der Ex-Mann": "Eduardo behauptet, er habe die ganze Zeit an seinem Tisch gesessen.",
-  "Eduardo, ehrlich jetzt": "Eduardo war draussen unter dem Vordach und telefonierte von 21:44 bis 21:52 mit dem Notar. Ottilia wollte am Montag ihr Testament ändern.",
   "Vitus, der Weinhändler": "Vitus behauptet, er sei die ganze Zeit auf der Toilette gewesen.",
   "Vitus im Dunkeln": "Vitus war im Weinkeller und hat Flaschen zwischen Ginos Weine geschmuggelt. Im Feuerzeuglicht sah er oben im Gang eine Schürze vorbeihuschen.",
-  "Das Büchlein": "Sabine wollte im Dunkeln an der Durchreiche in Ginos Rezeptbuch schauen. In ihrem Büchlein steht: 21:47, quietschende Schritte, schnell, Richtung Küche.",
-  "Gino erzählt": "Gino griff im Dunkeln nach der Taschenlampe, der Haken war leer. Er tastete sich zur Sicherung, im Gang rempelte ihn jemand mit quietschenden Schuhen an. Danach stand Mara am Spülbecken. Eduardos Risotto kam nie zurück in die Küche.",
-  "Mara, die Kellnerin": "Mara sagt, sie sei die ganze Zeit in der Küche gewesen. Einen heruntergefallenen Löffel nannte sie „nicht mehr steril“.",
-  "Luzi grübelt": "Luzi kennt Maras Hände von irgendwoher: So stellt man im OP eine Schale hin.",
+  "Das Büchlein": "Sabine wollte im Dunkeln an der Durchreiche heimlich in Ginos Rezeptbuch schauen.",
+  "Gino erzählt": "Nach dem Stromausfall stand Mara am Spülbecken. Eduardos Risotto kam nie zurück in die Küche.",
+  "Mara, die Kellnerin": "Mara sagt, sie sei die ganze Zeit in der Küche gewesen.",
   "Unter Hypnose": "Unter Hypnose hast du erfahren, wie viele Spuren es in diesem Restaurant gibt."
 };
 setup.openNotiz = function () {
   const V = State.variables, f = V.funde || [];
   const liste = (istB) => f.filter(x => (x[0] === "B") === istB).map(x => `<li>${setup.CLUES[x][1]}</li>`).join("") || '<li class="leise">noch nichts</li>';
   const notizen = Object.keys(setup.NOTIZEN).filter(p => State.hasPlayed(p)).map(p => `<li>${setup.NOTIZEN[p]}</li>`).join("") || '<li class="leise">noch nichts</li>';
-  const $i = $(`<div class="notiz"><h3>Hinweise</h3><ul>${liste(false)}</ul><h3>Beweise</h3><ul>${liste(true)}</ul><h3>Was du erfahren hast</h3><ul>${notizen}</ul></div>`);
+  const $i = $(`<div class="notiz"><h3>Hinweise</h3><p class="e-info">Beobachtungen und Aussagen: Das ist passiert oder wurde gesagt, aber nicht bestätigt. Ein Hinweis kann auch in die Irre führen.</p><ul>${liste(false)}</ul><h3>Beweise</h3><p class="e-info">Spuren und Gegenstände, die feststehen und sich nicht wegdiskutieren lassen.</p><ul>${liste(true)}</ul><h3>Was du erfahren hast</h3><ul>${notizen}</ul></div>`);
   setup.dialog("Notizbuch", $i);
 };
 
 $(document).one(":storyready", function () {
   $("body").append(`<button id="notiz-btn" type="button" aria-label="Notizbuch öffnen" title="Notizbuch" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 3v18M12 8h4M12 12h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-  <button type="button" id="dev-btn" aria-label="Entwicklermodus öffnen" title="Entwicklermodus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.2 5.2l-6 6a1.4 1.4 0 0 0 2 2l6-6a4 4 0 0 0 5.2-5.2l-2.4 2.4-2.1-.6-.6-2.1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>`);
+`);
   $("#notiz-btn").on("click", setup.openNotiz);
-  $("#dev-btn").on("click", setup.openDev);
 });
 $(document).on(":passagedisplay", function () {
   const has = State.variables.uhrBesitz && passage() !== "Stefanos Geschenk" && passage() !== "Titel";
   $("#notiz-btn").attr("hidden", !has);
-  /* Schraubenschluessel nur auf dem Startbildschirm, sonst ueber das Menue */
-  $("#dev-btn").attr("hidden", false).toggleClass("aus", passage() !== "Titel");
 });
 if (setup.IMG["Crevettas Pendel"] && !setup.IMG["Unter Hypnose"]) setup.IMG["Unter Hypnose"] = setup.IMG["Crevettas Pendel"];
 
@@ -1391,8 +1486,8 @@ setup.openEinst = function () {
   const E = setup.EINST;
   const $i = $(`<div class="einst">
     <div class="e-reihe"><button type="button" class="start-btn" id="e-hilfe">${setup.hilfe && setup.hilfe.an ? "Hilfe ausschalten" : "Hilfe einschalten"}</button><button type="button" class="start-btn leise-btn" id="e-dev-oeffnen">Entwicklermodus</button></div>
-    <button type="button" class="start-btn" id="e-bugs">Bug-Report senden<span class="e-zahl"></span></button>
-    <p class="e-info">Die Hilfe erklärt jeden Knopf, jeden Link und die Minispiele. Mit dem Entwicklermodus springst du an jede Stelle der Geschichte oder in jedes Minispiel. Gemeldete Fehler schickst du mit „Bug-Report senden“.</p>
+    <div class="e-reihe"><button type="button" class="start-btn" id="e-bug-neu">Bug notieren</button><button type="button" class="start-btn" id="e-bugs">Bug-Report senden<span class="e-zahl"></span></button></div>
+    <p class="e-info">Die Hilfe erklärt jeden Knopf, jeden Link und die Minispiele. Mit dem Entwicklermodus springst du an jede Stelle der Geschichte oder in jedes Minispiel. Mit „Bug notieren“ hältst du einen Fehler an der Stelle fest, wo du gerade bist. Am Schluss schickst du alle mit „Bug-Report senden“.</p>
     <label class="schalter"><input type="checkbox" id="e-musik" ${E.musik ? "checked" : ""}><span>Musik</span></label>
     <label class="regler"><span>Lautstärke</span><input type="range" id="e-laut" min="0" max="1" step="0.05" value="${E.laut}"></label>
     <label class="schalter"><input type="checkbox" id="e-atmo" ${E.atmo ? "checked" : ""}><span>Restaurantgeräusche</span></label>
@@ -1409,6 +1504,7 @@ setup.openEinst = function () {
   $i.find("#e-hilfe").on("click", () => { $(".tl-dialog").remove(); setup.hilfe.setze(!setup.hilfe.an); });
   $i.find("#e-dev-oeffnen").on("click", () => { $(".tl-dialog").remove(); setup.openDev(); });
   $i.find("#e-bugs").on("click", () => { $(".tl-dialog").remove(); setup.openBugSenden(); });
+  $i.find("#e-bug-neu").on("click", () => { $(".tl-dialog").remove(); setTimeout(setup.openBug, 120); });
   if (setup.bugZahl) setup.bugZahl();
   const neu = () => { E.musik = $i.find("#e-musik").prop("checked"); E.laut = +$i.find("#e-laut").val(); E.atmo = $i.find("#e-atmo").prop("checked");
     setup.speichereEinst(); setup.ton.lautstaerke(); if (setup.letzterPlan) setup.ton.atmo(setup.letzterPlan.atmo || 0); };
@@ -1419,7 +1515,6 @@ $(document).one(":storyready", function () {
   const $s = $t.find(".tt-spalte");
   $(`<button type="button" id="einst-btn" aria-label="Menü öffnen" title="Menü"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`).on("click", setup.openEinst).appendTo($s);
   $(`<button type="button" id="hilfe-btn" aria-label="Hilfe ausschalten" title="Hilfe ausschalten"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.3 9.4a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.3-2.7 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.25" fill="currentColor"/></svg><span>Hilfe aus</span></button>`).on("click", () => setup.hilfe.setze(false)).appendTo($s);
-  $("#dev-btn").appendTo($t).toggleClass("aus", passage() !== "Titel");
 });
 
 /* Menue oben nur sichtbar, wenn man ganz oben ist */
@@ -1441,6 +1536,7 @@ setup.hilfe = (function () {
     ["#beta-pop button", "Schliesst diesen Hinweis.", "f"],
     ["#bug-btn", "Fehler melden: Das Spiel macht ein Bild dieser Stelle, und du schreibst auf, was nicht stimmt. Gesammelte Berichte schickst du im Menü mit „Bug-Report senden“.", "k"],
     ["#einst-btn", "Öffnet das Menü: Hilfe, Musik, Lautstärke, Spielstand, Entwicklermodus und Bug-Report.", "k"],
+    ["#e-bug-neu", "Hält einen Fehler an der Stelle fest, wo du gerade bist: mit Bild und deinem Text.", "k"],
     ["#e-bugs", "Packt alle gemeldeten Fehler in eine Datei, die du per E-Mail verschickst.", "k"],
     ["#bug-text", "Schreib hier, was nicht stimmt oder was dich gestört hat.", "z"],
     ["#bug-speichern", "Speichert den Bericht. Verschickt wird er später im Menü mit „Bug-Report senden“.", "k"],
@@ -1456,7 +1552,9 @@ setup.hilfe = (function () {
     [".mg-over .mg-auf2", "Gibt das Spiel auf. Es gilt dann als verloren.", "k"],
     ["#uhr-btn", "Deine Taschenuhr. Antippen: Die Uhr wird gross, und du kannst die Zeit zurückdrehen, um an eine frühere Stelle zu springen.", "k"],
     ["#zurueck-btn", "Geht einen Schritt zurück auf die vorherige Seite.", "k"],
-    ["#notiz-btn", "Dein Notizbuch: alle Hinweise, Beweise und was du bisher erfahren hast.", "k"],
+    [".mg-start-btn", "Öffnet das Minispiel im ganzen Bildschirm. Hast du gewonnen oder aufgegeben, kommst du hierher zurück.", "k"],
+    [".mg-bug", "Notiert einen Fehler in diesem Minispiel. Das Spiel hält so lange an.", "k"],
+    ["#notiz-btn", "Dein Notizbuch: alle Hinweise, Beweise und was du bisher erfahren hast. Hinweise sind Beobachtungen und Aussagen, die nicht bestätigt sind. Beweise stehen fest.", "k"],
     ["#disk-btn", "Sichert deinen Spielstand: als Datei zum Herunterladen oder als Code zum Kopieren.", "k"],
     [".vs-skip", "Überspringt den Vorspann.", "k"],
     [".ts-start a", "Startet ein neues Spiel.", "k"],
@@ -1551,7 +1649,7 @@ setup.hilfe = (function () {
       ["#check", "Prüft deine Zuordnung.", "k"]]]
   };
   const SEITE = {
-    "Titel": "Das ist der Startbildschirm. Tippe auf „Start“, um ein neues Spiel zu beginnen. Mit „Spielstand laden“ spielst du weiter, wo du aufgehört hast. Oben rechts findest du das Menü und den Schraubenschlüssel für den Entwicklermodus.",
+    "Titel": "Das ist der Startbildschirm. Tippe auf „Start“, um ein neues Spiel zu beginnen. Mit „Spielstand laden“ spielst du weiter, wo du aufgehört hast. Oben rechts findest du das Menü mit dem Entwicklermodus und „Bug notieren“.",
     "Die Bande": "Tippe auf ein Porträt, um diese Figur kennenzulernen. Mit „Zurück zur Bande“ kommst du wieder hierher. Wenn du alle sieben angesehen hast, erscheint unten „Weiter“.",
     "Wer bist du heute Abend?": "Tippe auf ein Porträt, um zu wählen, wen du spielst. Du erlebst den Abend dann durch die Augen dieser Figur.",
     "Drehscheibe": "Das ist der Grundriss des Restaurants. Tippe auf einen Ort oder eine Person, um hinzugehen. Die Legende unter dem Plan zeigt, was Orte und Personen sind und wo du schon warst. Darunter kannst du alles auch als Liste aufklappen und siehst deine Funde.",
@@ -1646,8 +1744,9 @@ setup.hilfe = (function () {
   function seitentext() {
     const p = passage();
     if (SEITE[p]) return SEITE[p];
-    const fr = document.querySelector("#passages iframe.mg");
-    if (fr && MG[fr.title]) return MG[fr.title][0] + " Mit „Pause“ über dem Spiel hältst du es an, mit „Aufgeben“ kommst du heraus.";
+    const fr = document.querySelector("#mg-voll iframe.mg");
+    if (fr && MG[fr.title]) return MG[fr.title][0] + " Mit „Pause“ oben hältst du es an, mit „Aufgeben“ kommst du heraus.";
+    if (document.querySelector("#passages .mg-start:not(.fertig)")) return "Hier wartet ein Minispiel. Tippe auf „Spiel spielen“: Das Spiel öffnet sich im ganzen Bildschirm. Hast du gewonnen oder aufgegeben, kommst du hierher zurück.";
     if (document.querySelector("#passages .endinfo")) return "Das ist ein Ende der Geschichte. Mit der Taschenuhr links unten drehst du die Zeit zurück und spielst ab dort anders weiter. Oder du tippst auf „Ganz neu beginnen“.";
     if (/^Figur /.test(p)) return "Hier lernst du eine Figur kennen. Mit „Zurück zur Bande“ kommst du zu den Porträts zurück.";
     return "Lies den Text. Die goldenen Links darunter führen weiter: Tippe einen davon an." + (State.variables.uhrBesitz ? " Links unten findest du deine Taschenuhr, den Zurück-Knopf, das Notizbuch und das Speichern." : "");
@@ -1695,7 +1794,6 @@ $(document).one(":storyready", function () {
 $(document).on(":passagedisplay", function () {
   document.body.classList.toggle("hilfe-an", setup.hilfe.an);
   setup.hilfe.box();
-  document.querySelectorAll("#passages iframe.mg").forEach(fr => setup.hilfe.iframe(fr));
 });
 /* Dialoge bekommen im Hilfe-Modus eine kurze Zeile, wie man zurueckkommt */
 setup._dialogAlt = setup.dialog;
@@ -1717,13 +1815,13 @@ setup.zeigeBeta = function () {
   const $s = $(`<div id="beta-schleier"></div>`).appendTo("body");
   const $p = $(`<div id="beta-pop" role="dialog" aria-modal="true" aria-label="Hinweis für Beta-Tester"><b>Hallo Beta-Testerin, hallo Beta-Tester</b>
     <p>Bitte starte das Spiel ganz normal und spiel es einmal durch.</p>
-    <p>Willst du an eine bestimmte Stelle der Geschichte springen, nimm den Entwicklermodus: den Schraubenschlüssel hier oben rechts. Später im Spiel findest du ihn im Menü.</p>
-    <p>Findest du einen Fehler, tippe auf den Käfer oben links und schreib auf, was nicht stimmt. Am Schluss schickst du alles im Menü mit „Bug-Report senden“.</p>
+    <p>Oben rechts ist das Menü (drei Striche). Dort findest du den Entwicklermodus, wenn du an eine bestimmte Stelle der Geschichte springen willst.</p>
+    <p>Findest du einen Fehler, öffne das Menü und tippe auf „Bug notieren“. Am Schluss schickst du alles im Menü mit „Bug-Report senden“.</p>
     <p class="bp-klein">Hilfe zur Bedienung kannst du jederzeit im Menü einschalten.</p>
     <button type="button">Verstanden</button></div>`).appendTo("body");
-  document.body.classList.add("beta-dev");
-  const weg = () => { $p.remove(); $s.remove(); document.body.classList.remove("beta-dev"); };
-  const zu = () => { $p.addClass("weg"); $s.removeClass("da"); document.body.classList.remove("beta-dev"); setTimeout(weg, 350); };
+  document.body.classList.add("beta-menue");
+  const weg = () => { $p.remove(); $s.remove(); document.body.classList.remove("beta-menue"); };
+  const zu = () => { $p.addClass("weg"); $s.removeClass("da"); document.body.classList.remove("beta-menue"); setTimeout(weg, 350); };
   $p.find("button").on("click", zu);
   requestAnimationFrame(() => { $p.addClass("da"); $s.addClass("da"); try { $p.find("button")[0].focus({ preventScroll: true }); } catch (e) {} });
   $(document).one(":passagestart", weg);
@@ -1733,7 +1831,7 @@ $(document).on(":passagedisplay", function () {
 });
 
 /* ---------- Bug-Report fuer Beta-Testerinnen und -Tester ---------- */
-setup.VERSION = "Beta 1 vom 20.12.2026";
+setup.VERSION = "Beta 2 vom 22.12.2026";
 setup.BUG_MAIL = "beta_tester_al@pm.me";
 setup.bugs = (function () {
   const DBN = "tl-bugs", ST = "berichte";
@@ -1762,7 +1860,7 @@ setup.bugEsc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": 
 setup.bugZahl = async function () {
   const n = (await setup.bugs.alle()).length;
   $("#bug-btn .bug-zahl").text(n ? String(n) : "").attr("hidden", !n);
-  $("#e-bugs .e-zahl").text(n ? ` (${n})` : "");
+  $("#e-bugs .e-zahl").text(n ? String(n) : "").attr("aria-label", n ? n + " gesammelt" : null);
   return n;
 };
 /* Bild der Stelle, an der man gerade ist (nur das Spiel, nicht der ganze Bildschirm) */
@@ -1779,8 +1877,8 @@ setup.bildMachen = async function () {
   const g = c.getContext("2d");
   g.setTransform(1, 0, 0, 1, 0, 0);
   /* Unten am Handy liegt die Leiste mit der Uhr ueber dem Spiel: dort nichts uebermalen */
-  const leiste = document.body.classList.contains("mit-uhr") && getComputedStyle(document.body, "::after").position === "fixed" ? h - (parseFloat(getComputedStyle(document.body, "::after").height) || 0) : h;
-  for (const fr of document.querySelectorAll("#passages iframe.mg")) {
+  const leiste = !document.body.classList.contains("mg-offen") && document.body.classList.contains("mit-uhr") && getComputedStyle(document.body, "::after").position === "fixed" ? h - (parseFloat(getComputedStyle(document.body, "::after").height) || 0) : h;
+  for (const fr of document.querySelectorAll("iframe.mg")) {
     try {
       const r = fr.getBoundingClientRect(), d = fr.contentDocument;
       if (!d || !d.documentElement || r.width < 10 || r.bottom <= 0 || r.top >= leiste || fr.closest(".pausiert")) continue;
@@ -1813,12 +1911,12 @@ setup.openBug = async function () {
   if (bild) $i.find(".bug-bild").attr("src", bild);
   const $d = setup.dialog("Fehler melden", $i);
   $d.addClass("bug-dialog");
-  const mo = new MutationObserver(() => { if (!document.body.contains($d[0])) { setup.bugOffen = false; mo.disconnect(); } });
+  const mo = new MutationObserver(() => { if (!document.body.contains($d[0])) { setup.bugOffen = false; mo.disconnect(); const n = setup.bugNachher; setup.bugNachher = null; if (n) try { n(); } catch (e) {} } });
   mo.observe(document.body, { childList: true });
   $i.find("#bug-speichern").on("click", async () => {
     const text = String($i.find("#bug-text").val() || "").trim();
     if (!text) { $i.find(".bug-msg").text("Schreib bitte kurz auf, was nicht stimmt."); $i.find("#bug-text").trigger("focus"); return; }
-    const fr = document.querySelector("#passages iframe.mg");
+    const fr = document.querySelector("#mg-voll iframe.mg");
     const b = {
       id: Date.now(), zeit: new Date().toISOString(), name: setup.testerId(), text,
       bild: (bild && $i.find("#bug-mit").prop("checked")) ? bild : null,
@@ -1878,13 +1976,13 @@ setup.bugHerunterladen = function (dateiname, html) {
 setup.openBugSenden = async function () {
   const liste = await setup.bugs.alle();
   if (!liste.length) {
-    setup.dialog("Bug-Report senden", $(`<div class="bug"><p>Du hast noch keinen Fehler gemeldet.</p><p class="e-info">Findest du einen, tippe auf den Käfer oben links. Das Spiel macht dann ein Bild der Stelle, und du schreibst auf, was nicht stimmt.</p></div>`));
+    setup.dialog("Bug-Report senden", $(`<div class="bug"><p>Du hast noch keinen Fehler gemeldet.</p><p class="e-info">Findest du einen, tippe im Menü auf „Bug notieren“. Das Spiel macht dann ein Bild der Stelle, und du schreibst auf, was nicht stimmt.</p></div>`));
     return;
   }
   const n = liste.length;
   const $i = $(`<div class="bug"><p><b>Hast du wirklich alle Bugs erfasst?</b></p><p>Gesammelt: ${n} ${n === 1 ? "Bericht" : "Berichte"}. Danach kommen alle zusammen in eine Datei, die du per E-Mail verschickst.</p><div class="e-reihe"><button type="button" class="start-btn" id="bug-ja">Ja, alle erfasst</button><button type="button" class="start-btn leise-btn" id="bug-nein">Noch nicht</button></div></div>`);
   const $d = setup.dialog("Bug-Report senden", $i);
-  $i.find("#bug-nein").on("click", () => { $d.remove(); setup.toast("Weitere Fehler meldest du mit dem Käfer oben links."); });
+  $i.find("#bug-nein").on("click", () => { $d.remove(); setup.toast("Weitere Fehler notierst du im Menü mit „Bug notieren“."); });
   $i.find("#bug-ja").on("click", () => setup.bugVersand(liste));
 };
 setup.bugVersand = function (liste) {
@@ -1932,10 +2030,20 @@ setup.bugVersand = function (liste) {
   });
 };
 $(document).one(":storyready", function () {
-  $(`<button type="button" id="bug-btn" aria-label="Fehler melden" title="Fehler melden"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14.2" rx="5" ry="6.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.2v12.2" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="6" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.7 4.1 9.2 2.4M13.3 4.1l1.5-1.7M7 11.2H3.8M7 14.8H3.4M7.6 18.4 5.2 20.6M17 11.2h3.2M17 14.8h3.6M16.4 18.4l2.4 2.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="bug-zahl" hidden></span></button>`)
-    .on("click", setup.openBug).appendTo("body");
+
   setup.bugZahl();
-});;
+});
+
+/* Links, die nach einem Minispiel dazukommen, nicht doppelt zeigen */
+(function () {
+  const alt = setup.mgErgebnis;
+  setup.mgErgebnis = function (d) {
+    alt(d);
+    const out = document.getElementById("mg-weiter"); if (!out) return;
+    const draussen = [...document.querySelectorAll("#passages a")].filter(a => !out.contains(a)).map(a => a.textContent.trim());
+    out.querySelectorAll("a").forEach(a => { if (draussen.includes(a.textContent.trim())) { const n = a.nextSibling; if (n && n.nodeName === "BR") n.remove(); a.remove(); } });
+  };
+})();;
 /*!
  * html2canvas 1.4.1 <https://html2canvas.hertzen.com>
  * Copyright (c) 2022 Niklas von Hertzen <https://hertzen.com>
@@ -2297,7 +2405,7 @@ Ein Rollwagen mit Besteck, säuberlich sortiert. Nur ein Steakmesser liegt etwas
 <tw-passagedata pid="46" name="Gino erzählt" tags="ermittlung" position="850,700" size="100,100">&lt;&lt;bild &quot;A chef with a candle in a dark corridor, a waitress at the sink in the background&quot;&gt;&gt;
 „Allora. Als das Licht ausging, habe ich nach der Taschenlampe am Haken gegriffen. Der Haken war leer, und die hängt sonst immer dort. Also habe ich mich an der Wand entlang zum Sicherungskasten getastet. Meine Küche kenne ich blind, aber der Gang ist nicht meine Küche. Fast zwei Minuten, mamma mia. Im Gang rempelt mich jemand an, quietschende Schuhe, schnell. Und als ich zurückkomme, steht Mara am Spülbecken und sagt, sie sei die ganze Zeit hier gewesen.“
 
-Er zuckt mit den Schultern. „Jetzt hängt die Lampe wieder am Haken. Wer hat sie zurückgebracht? Keine Ahnung. Und das Risotto vom Grauen mit dem Schnurrbart? Das ist nie zurück in meine Küche gekommen.“
+Er zuckt mit den Schultern. „Jetzt hängt die Lampe wieder am Haken. Wer hat sie zurückgebracht? Keine Ahnung. Und das Risotto vom Grauen mit dem Schnurrbart? Das ist nie zurück in meine Küche gekommen.“&lt;&lt;fund &quot;H11&quot;&gt;&gt;
 
 [[Zurück in die Küche|Die Küche]]</tw-passagedata>
 <tw-passagedata pid="47" name="Der Weinkeller" tags="ermittlung" position="1000,700" size="100,100">&lt;&lt;bild &quot;A dim wine cellar, a wooden crate that does not belong there, a lighter on the floor&quot;&gt;&gt;
@@ -2319,7 +2427,7 @@ Er lächelt gekränkt. „Ich sass die ganze Zeit hier an meinem Tisch. Fragen S
 <tw-passagedata pid="50" name="Eduardo, ehrlich jetzt" tags="ermittlung" position="1450,700" size="100,100">&lt;&lt;bild &quot;A man on the phone outside in the rain under an awning&quot;&gt;&gt;
 Beim Wort „Mantel“ fällt Eduardos Lächeln in sich zusammen. „Gut. Ich war draussen, im Regen, unter dem Vordach. Ottilia wollte am Montag ihr Testament ändern, und ich habe den Notar angerufen. Um es zu verhindern.“
 
-Er zeigt dir sein Handy: ein Anruf von 21:44 bis 21:52. „Als ich zurückkam, brannte das Licht schon wieder, und alle schrien durcheinander. Niemand hat mich vermisst. Das ist die Geschichte meines Lebens.“
+Er zeigt dir sein Handy: ein Anruf von 21:44 bis 21:52. „Als ich zurückkam, brannte das Licht schon wieder, und alle schrien durcheinander. Niemand hat mich vermisst. Das ist die Geschichte meines Lebens.“&lt;&lt;fund &quot;R4&quot;&gt;&gt;
 
 &lt;&lt;zurueck&gt;&gt;</tw-passagedata>
 <tw-passagedata pid="51" name="Sabine, die Kritikerin" tags="ermittlung" position="100,850" size="100,100">&lt;&lt;bild &quot;A critic with red glasses guarding a red notebook&quot;&gt;&gt;
@@ -2362,7 +2470,7 @@ Vom Keller bis zum Nebentisch sind es eine Treppe und dreissig Schritte. In neun
 &lt;&lt;fund &quot;H4&quot;&gt;&gt;
 &lt;&lt;zurueck&gt;&gt;</tw-passagedata>
 <tw-passagedata pid="57" name="Mara, die Kellnerin" tags="ermittlung" position="1000,850" size="100,100">&lt;&lt;bild &quot;A kind waitress bringing espresso to shaken guests&quot;&gt;&gt;
-Mara bringt Espresso an jeden Tisch und legt einer weinenden Dame die Hand auf die Schulter. Als ein Löffel zu Boden fällt, hebt sie ihn auf und legt ihn beiseite. „Nicht mehr steril“, murmelt sie und lächelt verlegen. „Alte Gewohnheit.“
+Mara bringt Espresso an jeden Tisch und legt einer weinenden Dame die Hand auf die Schulter. Als ein Löffel zu Boden fällt, hebt sie ihn auf und legt ihn beiseite. „Nicht mehr steril“, murmelt sie und lächelt verlegen. „Alte Gewohnheit.“&lt;&lt;fund &quot;H12&quot;&gt;&gt;
 
 „Ich war die ganze Zeit in der Küche, beim Spülbecken“, sagt sie, als du fragst. „Furchtbar, das alles. Darf ich Ihnen noch einen Espresso bringen? Er geht aufs Haus.“
 &lt;&lt;if setup.zaehl() gte 2&gt;&gt;
@@ -2370,7 +2478,7 @@ Mara bringt Espresso an jeden Tisch und legt einer weinenden Dame die Hand auf d
 &lt;span class=&quot;leise&quot;&gt;Mit zwei Funden kannst du ihr mehr Fragen stellen.&lt;/span&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;zurueck&gt;&gt;</tw-passagedata>
 <tw-passagedata pid="58" name="Mara, noch eine Frage" tags="ermittlung" position="1150,850" size="100,100">&lt;&lt;bild &quot;A waitress smiling calmly with a flicker of tension, glancing at a staff door&quot;&gt;&gt;
-Mara bleibt ruhig und freundlich.&lt;&lt;if $funde.includes(&quot;H3&quot;)&gt;&gt; Auf die Spur der Gummisohlen angesprochen, lächelt sie. „Solche Clogs tragen bei uns alle, wegen dem nassen Boden.“ Es gibt allerdings nur eine Kellnerin.&lt;&lt;/if&gt;&gt;&lt;&lt;if $funde.includes(&quot;B2&quot;)&gt;&gt; Zum warmen Messer sagt sie: „Nach dem Stromausfall habe ich nur kurz abgewaschen. Ich mag es nicht, wenn etwas herumliegt.“&lt;&lt;/if&gt;&gt;
+Mara bleibt ruhig und freundlich.&lt;&lt;if setup.hat(&quot;H3&quot;, &quot;H9&quot;, &quot;H10&quot;, &quot;H11&quot;)&gt;&gt; Auf die Spur der Gummisohlen angesprochen, lächelt sie. „Solche Clogs tragen bei uns alle, wegen dem nassen Boden.“ Es gibt allerdings nur eine Kellnerin.&lt;&lt;/if&gt;&gt;&lt;&lt;if $funde.includes(&quot;B2&quot;)&gt;&gt; Zum warmen Messer sagt sie: „Nach dem Stromausfall habe ich nur kurz abgewaschen. Ich mag es nicht, wenn etwas herumliegt.“&lt;&lt;/if&gt;&gt;
 &lt;&lt;if $funde.includes(&quot;H5&quot;) or $funde.includes(&quot;H6&quot;) or $funde.includes(&quot;H7&quot;)&gt;&gt;
 &lt;&lt;if $funde.includes(&quot;H5&quot;)&gt;&gt;Als du den Weihnachtsmarkt erwähnst, wird sie still.&lt;&lt;else&gt;&gt;Als du OP 3 erwähnst, wird sie still.&lt;&lt;/if&gt;&gt; Nur für einen Atemzug. Dann gleitet ihr Blick hinüber zum Gang, wo die Tür mit der Aufschrift „Personal“ liegt.
 
@@ -2396,7 +2504,7 @@ Ihr rückt die Köpfe zusammen, zwischen Espressotassen und leeren Gläsern. Als
 &lt;&lt;if $figur is &quot;Crevetta&quot;&gt;&gt;[[Stefano bitten, dich mit deinem Pendel zu hypnotisieren|Unter Hypnose]]&lt;&lt;else&gt;&gt;[[Crevetta um eine kurze Hypnose bitten|Unter Hypnose]]&lt;&lt;/if&gt;&gt;
 &lt;&lt;zurueck&gt;&gt;</tw-passagedata>
 <tw-passagedata pid="61" name="Luzi grübelt" tags="ermittlung" position="100,1000" size="100,100">&lt;&lt;set $luziAhnung to true&gt;&gt;&lt;&lt;bild &quot;A man in a red cloak frowning, watching a waitress set down plates&quot;&gt;&gt;
-„Die Kellnerin“, sagt Luzi und zieht die Stirn kraus. „Wie die den Teller hinstellt. Zack, gerade, kein Wackeln. So stellt man im OP die Schale hin. Ich kenn die. Aber woher?“
+„Die Kellnerin“, sagt Luzi und zieht die Stirn kraus. „Wie die den Teller hinstellt. Zack, gerade, kein Wackeln. So stellt man im OP die Schale hin. Ich kenn die. Aber woher?“&lt;&lt;fund &quot;H13&quot;&gt;&gt;
 
 Er bohrt nachdenklich in der Nase. &lt;&lt;if $figur is &quot;Cheesy&quot;&gt;&gt;Du reichst ihm wortlos eine Serviette.&lt;&lt;else&gt;&gt;Cheesy reicht ihm wortlos eine Serviette.&lt;&lt;/if&gt;&gt;
 
@@ -2573,7 +2681,7 @@ h1{font:700 clamp(20px,3vw,28px)/1.1 Fraunces,Georgia,serif;margin:0;text-shadow
 #win p{margin:0 0 12px;color:#e6d3ba;font-size:15px}
 button{font:600 16px &quot;Source Sans 3&quot;,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:0;background:#e8b04f;color:#2a1a10;cursor:pointer}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-&lt;/style&gt;
+html,body{overflow-x:hidden}&lt;/style&gt;
 
 &lt;div id=&quot;table&quot;&gt;&lt;/div&gt;
 &lt;header&gt;
@@ -3169,8 +3277,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 &lt;/div&gt;
 &lt;script&gt;
 {
-const send=(ok)=&gt;{try{parent.postMessage({mg:&#x27;code&#x27;,ok:ok},&#x27;*&#x27;)}catch(e){}};
-const win=(h,p)=&gt;{const d=document.createElement(&#x27;div&#x27;);d.className=&#x27;ok&#x27;;d.innerHTML=&#x27;&lt;h2&gt;&#x27;+h+&#x27;&lt;/h2&gt;&lt;p&gt;&#x27;+p+&#x27;&lt;/p&gt;&#x27;;document.querySelector(&#x27;.wrap&#x27;).appendChild(d);d.scrollIntoView({behavior:&#x27;smooth&#x27;,block:&#x27;nearest&#x27;});send(true)};
+const send=(ok,h,p)=&gt;{try{parent.postMessage({mg:&#x27;code&#x27;,ok:ok,titel:h||&#x27;&#x27;,text:p||&#x27;&#x27;},&#x27;*&#x27;)}catch(e){}};
+const win=(h,p)=&gt;{const d=document.createElement(&#x27;div&#x27;);d.className=&#x27;ok&#x27;;d.innerHTML=&#x27;&lt;h2&gt;&#x27;+h+&#x27;&lt;/h2&gt;&lt;p&gt;&#x27;+p+&#x27;&lt;/p&gt;&#x27;;document.querySelector(&#x27;.wrap&#x27;).appendChild(d);d.scrollIntoView({behavior:&#x27;smooth&#x27;,block:&#x27;nearest&#x27;});send(true,h,p)};
 let PAUSE=false;addEventListener(&#x27;message&#x27;,e=&gt;{const d=e.data||{};if(typeof d.tlPause===&#x27;boolean&#x27;){PAUSE=d.tlPause;if(typeof onPause===&#x27;function&#x27;)onPause(PAUSE)}});
 
 const KEY=7,A=&#x27;ABCDEFGHIJKLMNOPQRSTUVWXYZ&#x27;;
@@ -3234,8 +3342,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 &lt;/div&gt;
 &lt;script&gt;
 {
-const send=(ok)=&gt;{try{parent.postMessage({mg:&#x27;lampe&#x27;,ok:ok},&#x27;*&#x27;)}catch(e){}};
-const win=(h,p)=&gt;{const d=document.createElement(&#x27;div&#x27;);d.className=&#x27;ok&#x27;;d.innerHTML=&#x27;&lt;h2&gt;&#x27;+h+&#x27;&lt;/h2&gt;&lt;p&gt;&#x27;+p+&#x27;&lt;/p&gt;&#x27;;document.querySelector(&#x27;.wrap&#x27;).appendChild(d);d.scrollIntoView({behavior:&#x27;smooth&#x27;,block:&#x27;nearest&#x27;});send(true)};
+const send=(ok,h,p)=&gt;{try{parent.postMessage({mg:&#x27;lampe&#x27;,ok:ok,titel:h||&#x27;&#x27;,text:p||&#x27;&#x27;},&#x27;*&#x27;)}catch(e){}};
+const win=(h,p)=&gt;{const d=document.createElement(&#x27;div&#x27;);d.className=&#x27;ok&#x27;;d.innerHTML=&#x27;&lt;h2&gt;&#x27;+h+&#x27;&lt;/h2&gt;&lt;p&gt;&#x27;+p+&#x27;&lt;/p&gt;&#x27;;document.querySelector(&#x27;.wrap&#x27;).appendChild(d);d.scrollIntoView({behavior:&#x27;smooth&#x27;,block:&#x27;nearest&#x27;});send(true,h,p)};
 let PAUSE=false;addEventListener(&#x27;message&#x27;,e=&gt;{const d=e.data||{};if(typeof d.tlPause===&#x27;boolean&#x27;){PAUSE=d.tlPause;if(typeof onPause===&#x27;function&#x27;)onPause(PAUSE)}});
 
 const SP=[{x:.27,y:.82,r:.07,t:&#x27;Ein nasser Abdruck einer Gummisohle, frisch, mitten im Gang.&#x27;},{x:.665,y:.605,r:.06,t:&#x27;Ein paar goldgelbe Reiskörner. Safran.&#x27;},{x:.105,y:.35,r:.06,t:&#x27;Eine umgekippte Kerze auf dem Sims. Jemand ist im Dunkeln daran hängen geblieben.&#x27;}];
@@ -3256,7 +3364,7 @@ sz.addEventListener(&#x27;pointerup&#x27;,e=&gt;{if(!an||!start||done)return;con
   const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
   SP.forEach((s,i)=&gt;{const el=document.getElementById(&#x27;f&#x27;+i);if(el.classList.contains(&#x27;da&#x27;))return;
     if(Math.hypot((x-s.x),(y-s.y)*9/16)&lt;s.r){el.classList.add(&#x27;da&#x27;);gefunden++;document.getElementById(&#x27;zaehler&#x27;).textContent=gefunden+&#x27; von 3 Spuren&#x27;;document.getElementById(&#x27;msg&#x27;).textContent=s.t;
-      if(gefunden===3){done=true;setTimeout(()=&gt;win(&#x27;Hinweis: Gummisohlen&#x27;,&#x27;Eine nasse Gummisohle, Safran-Reis, eine umgekippte Kerze: Jemand ist im Dunkeln mit Clogs schnell durch den Gang gelaufen.&#x27;),900)}}})});
+      if(gefunden===3){done=true;setTimeout(()=&gt;win(&#x27;Hinweis: Spuren im Gang&#x27;,&#x27;Eine nasse Gummisohle, Safran-Reis, eine umgekippte Kerze: Jemand ist im Dunkeln mit Clogs schnell durch den Gang gelaufen.&#x27;),900)}}})});
 setInterval(()=&gt;{if(an){flacker=Math.random()&lt;.06?.82:1;zeichne()}},120);
 addEventListener(&#x27;resize&#x27;,zeichne);zeichne();
 
@@ -3295,8 +3403,8 @@ svg.p{width:min(320px,90%);height:auto}
 &lt;/div&gt;
 &lt;script&gt;
 {
-const send=(ok)=&gt;{try{parent.postMessage({mg:&#x27;pendel&#x27;,ok:ok},&#x27;*&#x27;)}catch(e){}};
-const win=(h,p)=&gt;{const d=document.createElement(&#x27;div&#x27;);d.className=&#x27;ok&#x27;;d.innerHTML=&#x27;&lt;h2&gt;&#x27;+h+&#x27;&lt;/h2&gt;&lt;p&gt;&#x27;+p+&#x27;&lt;/p&gt;&#x27;;document.querySelector(&#x27;.wrap&#x27;).appendChild(d);d.scrollIntoView({behavior:&#x27;smooth&#x27;,block:&#x27;nearest&#x27;});send(true)};
+const send=(ok,h,p)=&gt;{try{parent.postMessage({mg:&#x27;pendel&#x27;,ok:ok,titel:h||&#x27;&#x27;,text:p||&#x27;&#x27;},&#x27;*&#x27;)}catch(e){}};
+const win=(h,p)=&gt;{const d=document.createElement(&#x27;div&#x27;);d.className=&#x27;ok&#x27;;d.innerHTML=&#x27;&lt;h2&gt;&#x27;+h+&#x27;&lt;/h2&gt;&lt;p&gt;&#x27;+p+&#x27;&lt;/p&gt;&#x27;;document.querySelector(&#x27;.wrap&#x27;).appendChild(d);d.scrollIntoView({behavior:&#x27;smooth&#x27;,block:&#x27;nearest&#x27;});send(true,h,p)};
 let PAUSE=false;addEventListener(&#x27;message&#x27;,e=&gt;{const d=e.data||{};if(typeof d.tlPause===&#x27;boolean&#x27;){PAUSE=d.tlPause;if(typeof onPause===&#x27;function&#x27;)onPause(PAUSE)}});
 
 const ICH=&#x27;__FIGUR__&#x27;===&#x27;Luzi&#x27;,WER=ICH?&#x27;Deine Erinnerung: &#x27;:&#x27;Luzis Erinnerung: &#x27;;if(ICH){document.querySelector(&#x27;.sub&#x27;).textContent=&#x27;Tippe jedes Mal, wenn das Pendel genau durch die Mitte schwingt. Bleib im Takt, dann erinnerst du dich.&#x27;;document.getElementById(&#x27;msg&#x27;).textContent=WER+&#x27;0 %&#x27;;}
@@ -3348,8 +3456,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 &lt;/div&gt;
 &lt;script&gt;
 {
-const send=(ok)=&gt;{try{parent.postMessage({mg:&#x27;sicherung&#x27;,ok:ok},&#x27;*&#x27;)}catch(e){}};
-const win=(h,p)=&gt;{const d=document.createElement(&#x27;div&#x27;);d.className=&#x27;ok&#x27;;d.innerHTML=&#x27;&lt;h2&gt;&#x27;+h+&#x27;&lt;/h2&gt;&lt;p&gt;&#x27;+p+&#x27;&lt;/p&gt;&#x27;;document.querySelector(&#x27;.wrap&#x27;).appendChild(d);d.scrollIntoView({behavior:&#x27;smooth&#x27;,block:&#x27;nearest&#x27;});send(true)};
+const send=(ok,h,p)=&gt;{try{parent.postMessage({mg:&#x27;sicherung&#x27;,ok:ok,titel:h||&#x27;&#x27;,text:p||&#x27;&#x27;},&#x27;*&#x27;)}catch(e){}};
+const win=(h,p)=&gt;{const d=document.createElement(&#x27;div&#x27;);d.className=&#x27;ok&#x27;;d.innerHTML=&#x27;&lt;h2&gt;&#x27;+h+&#x27;&lt;/h2&gt;&lt;p&gt;&#x27;+p+&#x27;&lt;/p&gt;&#x27;;document.querySelector(&#x27;.wrap&#x27;).appendChild(d);d.scrollIntoView({behavior:&#x27;smooth&#x27;,block:&#x27;nearest&#x27;});send(true,h,p)};
 let PAUSE=false;addEventListener(&#x27;message&#x27;,e=&gt;{const d=e.data||{};if(typeof d.tlPause===&#x27;boolean&#x27;){PAUSE=d.tlPause;if(typeof onPause===&#x27;function&#x27;)onPause(PAUSE)}});
 
 let st=[1,1,1,1,1,1],moves=0,done=false;
@@ -3408,8 +3516,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 &lt;/div&gt;
 &lt;script&gt;
 {
-const send=(ok)=&gt;{try{parent.postMessage({mg:&#x27;simon&#x27;,ok:ok},&#x27;*&#x27;)}catch(e){}};
-const win=(h,p)=&gt;{const d=document.createElement(&#x27;div&#x27;);d.className=&#x27;ok&#x27;;d.innerHTML=&#x27;&lt;h2&gt;&#x27;+h+&#x27;&lt;/h2&gt;&lt;p&gt;&#x27;+p+&#x27;&lt;/p&gt;&#x27;;document.querySelector(&#x27;.wrap&#x27;).appendChild(d);d.scrollIntoView({behavior:&#x27;smooth&#x27;,block:&#x27;nearest&#x27;});send(true)};
+const send=(ok,h,p)=&gt;{try{parent.postMessage({mg:&#x27;simon&#x27;,ok:ok,titel:h||&#x27;&#x27;,text:p||&#x27;&#x27;},&#x27;*&#x27;)}catch(e){}};
+const win=(h,p)=&gt;{const d=document.createElement(&#x27;div&#x27;);d.className=&#x27;ok&#x27;;d.innerHTML=&#x27;&lt;h2&gt;&#x27;+h+&#x27;&lt;/h2&gt;&lt;p&gt;&#x27;+p+&#x27;&lt;/p&gt;&#x27;;document.querySelector(&#x27;.wrap&#x27;).appendChild(d);d.scrollIntoView({behavior:&#x27;smooth&#x27;,block:&#x27;nearest&#x27;});send(true,h,p)};
 let PAUSE=false;addEventListener(&#x27;message&#x27;,e=&gt;{const d=e.data||{};if(typeof d.tlPause===&#x27;boolean&#x27;){PAUSE=d.tlPause;if(typeof onPause===&#x27;function&#x27;)onPause(PAUSE)}});
 
 const EV=[&#x27;Ein Hebel klackt. Es wird dunkel.&#x27;,&#x27;Schnelle Schritte auf Gummisohlen kommen näher.&#x27;,&#x27;Ein kurzes, ersticktes Keuchen.&#x27;,&#x27;Ein Glas zerspringt auf dem Boden.&#x27;,&#x27;Ein Stuhl kippt um.&#x27;,&#x27;Die quietschenden Schritte entfernen sich.&#x27;,&#x27;Ein Hebel klackt. Das Licht geht an.&#x27;,&#x27;Ein gellender Schrei.&#x27;];
@@ -3445,7 +3553,7 @@ ul.addEventListener(&#x27;keydown&#x27;,e=&gt;{const li=e.target.closest(&#x27;l
   else if(e.key===&#x27;ArrowDown&#x27;&amp;&amp;li.nextElementSibling){ul.insertBefore(li.nextElementSibling,li);li.focus();nummern();e.preventDefault()}});
 document.getElementById(&#x27;check&#x27;).onclick=()=&gt;{if(done)return;const o=[...ul.children].map(li=&gt;+li.dataset.i),m=document.getElementById(&#x27;msg&#x27;);
   if(o.every((x,k)=&gt;x===k)){done=true;ul.classList.add(&#x27;done&#x27;);document.getElementById(&#x27;check&#x27;).disabled=true;m.textContent=ICH?&#x27;Du schreckst hoch. Genau so war es.&#x27;:&#x27;Romeo schreckt hoch. Genau so war es.&#x27;;
-    setTimeout(()=&gt;win(&#x27;Hinweis: Gummisohlen&#x27;,&#x27;Das Quietschen kam zweimal: einmal zum Tisch hin, einmal zurück Richtung Küche. Gummisohlen.&#x27;),500)}
+    setTimeout(()=&gt;win(&#x27;Hinweis: Romeos Erinnerung&#x27;,&#x27;Das Quietschen kam zweimal: einmal zum Tisch hin, einmal zurück Richtung Küche. Gummisohlen.&#x27;),500)}
   else m.textContent=(ICH?&#x27;Du runzelst im Schlaf die Stirn.&#x27;:&#x27;Romeo runzelt im Schlaf die Stirn.&#x27;)+&#x27; Da stimmt noch etwas nicht. Hör dir die Stelle nochmals an.&#x27;};
 
 }
@@ -3487,8 +3595,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 &lt;/div&gt;
 &lt;script&gt;
 {
-const send=(ok)=&gt;{try{parent.postMessage({mg:&#x27;spind&#x27;,ok:ok},&#x27;*&#x27;)}catch(e){}};
-const win=(h,p)=&gt;{const d=document.createElement(&#x27;div&#x27;);d.className=&#x27;ok&#x27;;d.innerHTML=&#x27;&lt;h2&gt;&#x27;+h+&#x27;&lt;/h2&gt;&lt;p&gt;&#x27;+p+&#x27;&lt;/p&gt;&#x27;;document.querySelector(&#x27;.wrap&#x27;).appendChild(d);d.scrollIntoView({behavior:&#x27;smooth&#x27;,block:&#x27;nearest&#x27;});send(true)};
+const send=(ok,h,p)=&gt;{try{parent.postMessage({mg:&#x27;spind&#x27;,ok:ok,titel:h||&#x27;&#x27;,text:p||&#x27;&#x27;},&#x27;*&#x27;)}catch(e){}};
+const win=(h,p)=&gt;{const d=document.createElement(&#x27;div&#x27;);d.className=&#x27;ok&#x27;;d.innerHTML=&#x27;&lt;h2&gt;&#x27;+h+&#x27;&lt;/h2&gt;&lt;p&gt;&#x27;+p+&#x27;&lt;/p&gt;&#x27;;document.querySelector(&#x27;.wrap&#x27;).appendChild(d);d.scrollIntoView({behavior:&#x27;smooth&#x27;,block:&#x27;nearest&#x27;});send(true,h,p)};
 let PAUSE=false;addEventListener(&#x27;message&#x27;,e=&gt;{const d=e.data||{};if(typeof d.tlPause===&#x27;boolean&#x27;){PAUSE=d.tlPause;if(typeof onPause===&#x27;function&#x27;)onPause(PAUSE)}});
 
 const CODE=[1,4,0,7],v=[0,0,0,0];let tries=0;
@@ -3555,8 +3663,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 &lt;/div&gt;
 &lt;script&gt;
 {
-const send=(ok)=&gt;{try{parent.postMessage({mg:&#x27;wein&#x27;,ok:ok},&#x27;*&#x27;)}catch(e){}};
-const win=(h,p)=&gt;{const d=document.createElement(&#x27;div&#x27;);d.className=&#x27;ok&#x27;;d.innerHTML=&#x27;&lt;h2&gt;&#x27;+h+&#x27;&lt;/h2&gt;&lt;p&gt;&#x27;+p+&#x27;&lt;/p&gt;&#x27;;document.querySelector(&#x27;.wrap&#x27;).appendChild(d);d.scrollIntoView({behavior:&#x27;smooth&#x27;,block:&#x27;nearest&#x27;});send(true)};
+const send=(ok,h,p)=&gt;{try{parent.postMessage({mg:&#x27;wein&#x27;,ok:ok,titel:h||&#x27;&#x27;,text:p||&#x27;&#x27;},&#x27;*&#x27;)}catch(e){}};
+const win=(h,p)=&gt;{const d=document.createElement(&#x27;div&#x27;);d.className=&#x27;ok&#x27;;d.innerHTML=&#x27;&lt;h2&gt;&#x27;+h+&#x27;&lt;/h2&gt;&lt;p&gt;&#x27;+p+&#x27;&lt;/p&gt;&#x27;;document.querySelector(&#x27;.wrap&#x27;).appendChild(d);d.scrollIntoView({behavior:&#x27;smooth&#x27;,block:&#x27;nearest&#x27;});send(true,h,p)};
 let PAUSE=false;addEventListener(&#x27;message&#x27;,e=&gt;{const d=e.data||{};if(typeof d.tlPause===&#x27;boolean&#x27;){PAUSE=d.tlPause;if(typeof onPause===&#x27;function&#x27;)onPause(PAUSE)}});
 
 const ET=[
@@ -3641,8 +3749,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 &lt;/div&gt;
 &lt;script&gt;
 {
-const send=(ok)=&gt;{try{parent.postMessage({mg:&#x27;zeit&#x27;,ok:ok},&#x27;*&#x27;)}catch(e){}};
-const win=(h,p)=&gt;{const d=document.createElement(&#x27;div&#x27;);d.className=&#x27;ok&#x27;;d.innerHTML=&#x27;&lt;h2&gt;&#x27;+h+&#x27;&lt;/h2&gt;&lt;p&gt;&#x27;+p+&#x27;&lt;/p&gt;&#x27;;document.querySelector(&#x27;.wrap&#x27;).appendChild(d);d.scrollIntoView({behavior:&#x27;smooth&#x27;,block:&#x27;nearest&#x27;});send(true)};
+const send=(ok,h,p)=&gt;{try{parent.postMessage({mg:&#x27;zeit&#x27;,ok:ok,titel:h||&#x27;&#x27;,text:p||&#x27;&#x27;},&#x27;*&#x27;)}catch(e){}};
+const win=(h,p)=&gt;{const d=document.createElement(&#x27;div&#x27;);d.className=&#x27;ok&#x27;;d.innerHTML=&#x27;&lt;h2&gt;&#x27;+h+&#x27;&lt;/h2&gt;&lt;p&gt;&#x27;+p+&#x27;&lt;/p&gt;&#x27;;document.querySelector(&#x27;.wrap&#x27;).appendChild(d);d.scrollIntoView({behavior:&#x27;smooth&#x27;,block:&#x27;nearest&#x27;});send(true,h,p)};
 let PAUSE=false;addEventListener(&#x27;message&#x27;,e=&gt;{const d=e.data||{};if(typeof d.tlPause===&#x27;boolean&#x27;){PAUSE=d.tlPause;if(typeof onPause===&#x27;function&#x27;)onPause(PAUSE)}});
 
 const ORTE=[&#x27;Bitte wählen&#x27;,&#x27;Draussen unter dem Vordach&#x27;,&#x27;Im Weinkeller&#x27;,&#x27;An der Durchreiche&#x27;,&#x27;Im Gang beim Sicherungskasten&#x27;,&#x27;Am Tisch der Bande&#x27;,&#x27;In der Küche&#x27;,&#x27;Nicht belegt&#x27;];
