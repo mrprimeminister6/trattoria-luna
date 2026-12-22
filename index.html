@@ -1826,9 +1826,7 @@ setup.zeigeBeta = function () {
   requestAnimationFrame(() => { $p.addClass("da"); $s.addClass("da"); try { $p.find("button")[0].focus({ preventScroll: true }); } catch (e) {} });
   $(document).one(":passagestart", weg);
 };
-$(document).on(":passagedisplay", function () {
-  if (passage() === "Titel" && !setup.betaGezeigt) setTimeout(setup.zeigeBeta, 2500);
-});
+/* Der Beta-Hinweis beim Start ist abgeschaltet */
 
 /* ---------- Bug-Report fuer Beta-Testerinnen und -Tester ---------- */
 setup.VERSION = "Beta 2 vom 22.12.2026";
